@@ -287,13 +287,13 @@ Private Function ParseDictExpression() As Object
             VBA.Err.Raise Errors.ExpectedKeyword, Description:="ParseError: expected 'in' keyword"
         End If
         
-        Dim Expression As Object
-        Set Expression = ParseDictIterator(KeyExpression, ValExpression, Variables)
+        Dim DictExpression As Object
+        Set DictExpression = ParseDictIterator(KeyExpression, ValExpression, Variables)
         
-        Expression("condition") = Null
-        If ConsumeLexIf(IfKeywordLex) Then Set Expression("condition") = ParseExpression()
+        DictExpression("condition") = Null
+        If ConsumeLexIf(IfKeywordLex) Then Set DictExpression("condition") = ParseExpression()
         
-        Set ParseDictExpression = Expression
+        Set ParseDictExpression = DictExpression
     Else ' constant dict '
         ParseDictExpression.Add "type", "dict expression"
         ParseDictExpression.Add "keys", New Collection

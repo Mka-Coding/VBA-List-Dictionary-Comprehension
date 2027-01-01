@@ -27,7 +27,6 @@ Public Function Prettify( _
     End If
 End Function
 
-''' jsonify helper '''
 '======================================'
 ' PRETTIFY DICTIONARY '
 '======================================'
@@ -225,7 +224,7 @@ Private Function GetDimensions(ByRef Arr As Variant) As Byte
         Let GetDimensions = Dimension
     Next
 Done:
-    ' if error happen. goto Tools -> Options -> General -> Error traping: select -> 'break on unhandled errors'
+    ' if error happen. goto Tools -> Options -> General -> Error traping: select -> 'Break in Class Module'
 End Function
 Private Function GetItm(ByRef Arr As Variant, ByRef Dms As Variant) As Variant
     Select Case UBound(Dms) - LBound(Dms) + 1

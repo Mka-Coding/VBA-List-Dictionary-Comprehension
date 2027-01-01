@@ -333,7 +333,7 @@ For changes to parsing or evaluation, please include tests for precedence, neste
 
 ## License
 
-**License not yet specified.** Add a `LICENSE` file before advertising the project as open source under a particular license. Until then, the repository's availability does not automatically grant reuse rights.
+This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
 
 ## Acknowledgments
 

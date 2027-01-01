@@ -296,7 +296,7 @@ Potential improvements, not promises of implemented functionality:
 - [ ] Reduce Excel-specific dependencies where practical.
 - [ ] Publish runnable examples and expected outputs.
 
-## 🤝 Contributions Are Welcome!
+## Contributing
 
 I'm not a professional compiler designer, and I don't claim to be an expert in language development. I'm simply a passionate VBA developer who enjoys learning new concepts, experimenting with ideas, and building interesting projects.
 

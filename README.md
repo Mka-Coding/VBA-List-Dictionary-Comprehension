@@ -4,6 +4,87 @@ A custom **expression parser and interpreter written in VBA**, inspired by famil
 
 > **Project status:** Experimental / under development. This is an expression interpreter, not a full VBA compiler or a complete Python implementation. Examples describe intended supported syntax in the supplied evaluator; test them against the parser version you publish.
 
+### How it works
+
+<details>
+<summary>Click here to view</summary>
+
+```python
+# input expression #
+[x * 2 for x in range(5 + 5) if x % 2 = 0]
+```
+
+printed via `Printer.Prettify()`. class included in `Modules` folder.
+
+```json
+Output AST
+{
+  "type": "listcomp expression",
+  "expression": {
+    "type": "binary expression",
+    "left": {
+      "type": "identifier",
+      "name": "x"
+    },
+    "operator": "*",
+    "right": {
+      "type": "literal",
+      "value": 2
+    }
+  },
+  "variables": [
+    "x"
+  ],
+  "iterator": {
+    "type": "call expression",
+    "callee": {
+      "type": "identifier",
+      "name": "range"
+    },
+    "arguments": [
+      {
+        "type": "binary expression",
+        "left": {
+          "type": "literal",
+          "value": 5
+        },
+        "operator": "+",
+        "right": {
+          "type": "literal",
+          "value": 5
+        }
+      }
+    ]
+  },
+  "condition": {
+    "type": "binary expression",
+    "left": {
+      "type": "binary expression",
+      "left": {
+        "type": "identifier",
+        "name": "x"
+      },
+      "operator": "%",
+      "right": {
+        "type": "literal",
+        "value": 2
+      }
+    },
+    "operator": "=",
+    "right": {
+      "type": "literal",
+      "value": 0
+    }
+  }
+}
+```
+```python
+# Output Result #
+[0, 4, 8, 12, 16]
+```
+
+</details>
+
 ## Contents
 
 - [Features](#features)
@@ -157,11 +238,10 @@ The evaluator creates temporary iterator variables, evaluates an optional condit
 ### Dictionary comprehensions
 
 ```python
-{x: x * x for x in range(5)} # raise: key already exists error
-{'key' + x: x + 1 for x in range(5) if x > 2} # use this
+{'key' + x: [x * 2] for x in range(5) if x > 2} # use this
 ```
 
-Dictionary comprehensions evaluate key/value expressions and insert entries into a `Dict`. Duplicate keys currently follow the underlying dictionary's `Add` behavior and may raise an error.
+Dictionary comprehensions evaluate key/value expressions and insert entries into a `Dict`. Duplicate keys currently follow the underlying dictionary's `Add` behavior and raise an error.
 
 ### Member method calls
 
